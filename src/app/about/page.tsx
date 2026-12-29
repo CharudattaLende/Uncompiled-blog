@@ -1,0 +1,21 @@
+import { PageFrame } from "@/components/page-frame";
+import { createClient } from "@/lib/supabase/server";
+
+export default async function AboutPage() {
+  let name = "Charudatta";
+  let tagline = "Still becoming.";
+  let bio = "I’m Charudatta, a curious engineering student collecting thoughts, experiments, lessons and experiences as I go.\n\nThis site is a personal journal: a place to think in public, stay curious and remember the small things worth keeping.";
+  let social: string[] = [];
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    const supabase = await createClient();
+    const { data } = await supabase.from("site_settings").select("value").eq("key", "profile").maybeSingle();
+    const value = data?.value && typeof data.value === "object" ? data.value as Record<string, unknown> : {};
+    if (typeof value.name === "string") name = value.name;
+    if (typeof value.tagline === "string") tagline = value.tagline;
+    if (typeof value.bio === "string") bio = value.bio;
+    if (typeof value.social === "string") social = value.social.split(/\r?\n/).flatMap((item) => {
+      try { const url = new URL(item.trim()); return ["http:", "https:"].includes(url.protocol) ? [url.toString()] : []; } catch { return []; }
+    });
+  }
+  return <PageFrame eyebrow={`A little about ${name}`} title={tagline}><div className="mt-6 max-w-xl space-y-5 text-lg leading-8 text-[var(--stone)]">{bio.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>{social.length > 0 && <nav aria-label="Social links" className="mt-8 flex flex-wrap gap-5 text-sm text-[var(--olive)]">{social.map((href) => <a href={href} key={href} rel="noreferrer noopener" target="_blank">{new URL(href).hostname} ↗</a>)}</nav>}</PageFrame>;
+}
