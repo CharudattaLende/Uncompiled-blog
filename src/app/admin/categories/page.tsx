@@ -1,13 +1,16 @@
 import { createClient } from "@/lib/supabase/server";
 import { deleteCategory, saveCategory } from "./actions";
 import { ThemeToggle } from "@/components/theme-toggle";
+import Link from "next/link";
+
+export const dynamic = "force-dynamic";
 
 export default async function AdminCategoriesPage({ searchParams }: { searchParams: Promise<{ saved?: string; deleted?: string; error?: string }> }) {
   const query = await searchParams;
   const supabase = await createClient();
   const { data: categories } = await supabase.from("categories").select("id,name,slug,description,sort_order").order("sort_order");
   return <main className="mx-auto max-w-5xl px-6 py-8 sm:px-10">
-    <header className="flex items-center justify-between border-b border-[var(--sand)] pb-5"><a className="font-serif text-2xl" href="/admin">uncompiled. <span className="font-sans text-sm text-[var(--stone)]">/ categories</span></a><div className="flex items-center gap-4"><ThemeToggle /><a className="text-sm text-[var(--stone)]" href="/admin">← Dashboard</a></div></header>
+    <header className="flex items-center justify-between border-b border-[var(--sand)] pb-5"><Link className="font-serif text-2xl" href="/admin">uncompiled. <span className="font-sans text-sm text-[var(--stone)]">/ categories</span></Link><div className="flex items-center gap-4"><ThemeToggle /><Link className="text-sm text-[var(--stone)]" href="/admin">← Dashboard</Link></div></header>
     <section className="py-10"><p className="text-[11px] uppercase tracking-[0.2em] text-[var(--stone)]">Content structure</p><h1 className="mt-2 font-serif text-4xl">Categories</h1>
       {query.saved && <p className="mt-5 text-sm">Category saved.</p>}{query.deleted && <p className="mt-5 text-sm">Category deleted.</p>}{query.error && <p className="mt-5 text-sm text-red-700">Could not save that category. Check the slug and try again.</p>}
       <form action={saveCategory} className="mt-8 grid gap-4 border border-[var(--sand)] bg-[var(--card)] p-5 sm:grid-cols-2"><h2 className="font-serif text-2xl sm:col-span-2">Add category</h2><label className="text-sm">Name<input className="mt-2 w-full border border-[var(--sand)] bg-[var(--paper)] px-3 py-3" maxLength={80} name="name" required /></label><label className="text-sm">Slug<input className="mt-2 w-full border border-[var(--sand)] bg-[var(--paper)] px-3 py-3 font-mono text-sm" maxLength={80} name="slug" pattern="[a-z0-9]+(-[a-z0-9]+)*" required /></label><label className="text-sm sm:col-span-2">Description<input className="mt-2 w-full border border-[var(--sand)] bg-[var(--paper)] px-3 py-3" maxLength={240} name="description" /></label><label className="text-sm">Sort order<input className="mt-2 w-full border border-[var(--sand)] bg-[var(--paper)] px-3 py-3" defaultValue="0" min="0" name="sort_order" type="number" /></label><button className="self-end bg-[var(--olive)] px-4 py-3 text-sm text-white" type="submit">Add category</button></form>

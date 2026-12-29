@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { type FormEvent, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -32,7 +33,7 @@ export default function AdminLoginPage() {
 
   return <main className="grid min-h-screen place-items-center px-6 py-12">
     <section className="w-full max-w-md border border-[var(--sand)] bg-[var(--card)] p-7 sm:p-9">
-      <div className="flex items-center justify-between"><a className="font-serif text-2xl" href="/">uncompiled.</a><ThemeToggle /></div>
+      <div className="flex items-center justify-between"><Link className="font-serif text-2xl" href="/">uncompiled.</Link><ThemeToggle /></div>
       <p className="mt-8 text-[11px] uppercase tracking-[0.2em] text-[var(--stone)]">Private workspace</p>
       <h1 className="mt-2 font-serif text-4xl">Welcome back.</h1>
       <p className="mt-3 text-sm leading-6 text-[var(--stone)]">Sign in with the owner account to manage your journal.</p>
@@ -42,7 +43,7 @@ export default function AdminLoginPage() {
         {error && <p className="text-sm text-red-700" role="alert">{error}</p>}
         <button className="w-full bg-[var(--olive)] px-4 py-3 text-sm text-white disabled:opacity-60" disabled={busy} type="submit">{busy ? "Signing in…" : "Sign in"}</button>
       </form>
-      <a className="mt-6 inline-block text-xs text-[var(--stone)]" href="/">← Return to the journal</a>
+      <Link className="mt-6 inline-block text-xs text-[var(--stone)]" href="/">← Return to the journal</Link>
     </section>
   </main>;
 }

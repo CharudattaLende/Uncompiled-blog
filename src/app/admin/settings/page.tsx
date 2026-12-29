@@ -2,6 +2,8 @@ import { createClient } from "@/lib/supabase/server";
 import { saveSettings } from "./actions";
 import { ThemeToggle } from "@/components/theme-toggle";
 
+export const dynamic = "force-dynamic";
+
 type JsonRecord = Record<string, unknown>;
 const asRecord = (value: unknown): JsonRecord => value && typeof value === "object" && !Array.isArray(value) ? value as JsonRecord : {};
 const asText = (value: unknown, fallback = "") => typeof value === "string" ? value : fallback;

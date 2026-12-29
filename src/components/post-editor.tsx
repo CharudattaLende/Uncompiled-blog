@@ -58,6 +58,7 @@ export function PostEditor({ initialContent }: { initialContent?: Record<string,
       const { error } = await client.storage.from("blog-media").upload(path, file, { contentType: file.type, upsert: false });
       if (error) throw error;
       const { data } = client.storage.from("blog-media").getPublicUrl(path);
+      if (!editor) return;
       editor.chain().focus().setImage({ src: data.publicUrl, alt: file.name }).run();
     } catch (cause) {
       setImageError(cause instanceof Error ? cause.message : "Image upload failed.");
@@ -65,6 +66,7 @@ export function PostEditor({ initialContent }: { initialContent?: Record<string,
   }
 
   function setLink() {
+    if (!editor) return;
     const current = editor.getAttributes("link").href as string | undefined;
     const href = window.prompt("Paste a link (https://…)", current ?? "https://");
     if (href === null) return;
