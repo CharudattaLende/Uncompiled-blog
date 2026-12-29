@@ -16,5 +16,5 @@ export function ThemeToggle() {
     window.localStorage.setItem("uncompiled-theme", next ? "dark" : "light");
     setDark(next);
   }
-  return <button aria-label={`Switch to ${dark ? "light" : "dark"} mode`} className="rounded-full border border-[var(--sand)] px-3 py-2 text-xs" onClick={toggle} type="button">{dark ? "Light" : "Dark"}</button>;
+  return <button aria-label={`Switch to ${dark ? "light" : "dark"} mode`} className="theme-button" onClick={toggle} type="button"><span aria-hidden="true">{dark ? "☼" : "◐"}</span>{dark ? "Light" : "Dark"}</button>;
 }
