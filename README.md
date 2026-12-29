@@ -32,7 +32,7 @@ insert into public.site_owners (user_id) values ('AUTH_USER_UUID');
 
 ## Git and GitHub
 
-This directory is its own Git repository. After creating an empty GitHub repository, connect it with `git remote add origin <repository-url>`, then push with `git push -u origin main`. No remote has been configured yet.
+This directory is its own Git repository and is connected to the private [CharudattaLende/Uncompiled](https://github.com/CharudattaLende/Uncompiled) repository. Push future commits with `git push` and update local work with `git pull`.
 
 ## Project plan
 
