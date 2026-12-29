@@ -6,98 +6,67 @@
 >
 > Notes from an unfinished mind and an unfolding journey.
 
-Uncompiled is my corner of the internet: a home for writing, engineering notes, books, photographs, and the little things I want to remember. It pairs a public editorial journal with a private, single-owner publishing desk.
+Uncompiled is my corner of the internet: writing, engineering notes, books, photographs, and little things worth remembering. The public journal is paired with a private publishing desk for its one owner.
 
-**Live journal:** [uncompiled-five.vercel.app](https://uncompiled-five.vercel.app/) · **Admin:** `/admin/login` · **Status:** live on Vercel Hobby
+**Visit the journal → [uncompiled-five.vercel.app](https://uncompiled-five.vercel.app/)**
 
 ---
 
 ## The idea
 
-The name is a reminder that people are always in progress. The visual language follows that idea: warm paper tones, forest green, a small clay accent, expressive serif headlines, and a compact **CL** mark beside my name. Light and dark themes are both supported.
+The name is a reminder that people are always in progress. Warm paper tones, forest green, a small clay accent, expressive serif headlines, and the **CL** mark give the journal a recognizable voice. Light and dark themes are available.
 
-## What it includes
+## Inside the journal
 
-- Public home, writing archive, categories, post pages, search, books, journeys, About, and Now.
-- Owner-only dashboard for drafts, publishing, categories, cover images, profile settings, and SEO fields.
-- Tiptap rich-text authoring backed by Supabase PostgreSQL and Storage.
-- Responsive layouts and a saved light/dark theme preference.
-- Metadata, sitemap, robots rules, and database row-level security.
+- **Writing:** essays, engineering diaries, research notes, short thoughts, reading notes, and life beyond code.
+- **Reading shelf:** books and ideas that stayed with me.
+- **Journeys:** photographs and experiences.
+- **About and Now:** who I am and what I’m focused on lately.
+- **Private publishing desk:** owner-managed drafts, publishing, categories, images, profile details, and post metadata.
 
-## Architecture
+## How the project works
 
 ```mermaid
-flowchart LR
-    Reader[Reader] --> Vercel[Next.js on Vercel Hobby]
-    Owner[Charudatta · owner] -->|sign in| Auth[Supabase Auth]
-    Vercel -->|published content| DB[(Supabase PostgreSQL)]
-    Auth -->|owner session| Vercel
-    Vercel -->|owner writes · RLS checked| DB
-    Vercel -->|public cover images| Storage[(Supabase Storage)]
-    GitHub[Private GitHub repository] -->|main branch deploys| Vercel
+flowchart TB
+    Visitor[Public visitor] --> PublicPages[Public journal pages]
+    Owner[Charudatta · site owner] --> AdminPages[Private publishing desk]
+
+    subgraph Hosting[Application and hosting]
+        GitHub[GitHub · main branch] -->|build and deploy| Vercel[Vercel Hobby]
+        Vercel --> NextApp[Next.js App Router · TypeScript]
+        NextApp --> PublicPages
+        NextApp --> AdminPages
+        NextApp --> SEO[Metadata · sitemap · robots]
+        Editor[Tiptap editor] --> AdminPages
+    end
+
+    subgraph Supabase[Supabase]
+        Auth[Auth · owner session]
+        DB[(PostgreSQL · Row Level Security)]
+        Media[(Storage · blog-media)]
+        Owners[site_owners · one allowed owner]
+    end
+
+    Owner --> Auth
+    Auth -->|session cookie| AdminPages
+    AdminPages -->|owner checks| Owners
+    PublicPages -->|read published content| DB
+    AdminPages -->|save drafts · publish · settings| DB
+    Editor -->|Tiptap JSON| DB
+    AdminPages -->|owner-only upload and edits| Media
+    PublicPages -->|read cover images| Media
+    Owners -. RLS policy check .-> DB
 ```
 
-The app uses the Supabase publishable key in the browser and relies on Row Level Security for access control. The single owner is registered in Supabase Auth and linked through `public.site_owners`. Anonymous visitors can read published content and public media; only the linked owner can change content. There is no public sign-up route.
+Public pages read published posts and categories from PostgreSQL. The owner signs in through Supabase Auth; the app checks the owner session, and PostgreSQL Row Level Security enforces who can read or change each record. The `blog-media` bucket serves cover images publicly while restricting uploads and edits to the owner. Publishing a post updates the journal data without requiring a code change.
 
-### Main data
+For the fuller component map, data lifecycle, and access rules, see [Project architecture](./docs/architecture.md).
 
-| Table or service | Purpose |
-| --- | --- |
-| `posts` | Draft, published, and archived writing; Tiptap JSON, featured image, category, and SEO fields |
-| `categories` | Ordered journal sections and descriptions |
-| `site_settings` | Owner-edited profile, About content, and site preferences |
-| `site_owners` | The one allowed publishing account |
-| `blog-media` Storage bucket | Publicly readable cover images; owner-only uploads and edits |
+## Technology
 
-The schema and policies live in [`supabase/migrations`](./supabase/migrations). Keep any service-role key out of the browser and out of Git.
+Next.js App Router · TypeScript · Tailwind CSS · Supabase PostgreSQL, Auth, and Storage · Tiptap · GitHub · Vercel Hobby
 
-## Run it locally
-
-**You need:** Node.js, npm, and a Supabase project.
-
-```bash
-git clone https://github.com/CharudattaLende/Uncompiled.git
-cd Uncompiled
-npm install
-```
-
-Copy `.env.example` to `.env.local`, then fill in the Supabase project URL and publishable key:
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
-```
-
-Apply the SQL migration in `supabase/migrations` using the Supabase SQL editor. Create the owner in Supabase Auth and link that account to `public.site_owners` using its user UUID. Turn off **Allow new users to sign up** in Supabase Auth.
-
-Start the site:
-
-```bash
-npm run dev
-```
-
-Open `http://localhost:3000`. The private dashboard is at `http://localhost:3000/admin/login`.
-
-## Build and deploy
-
-```bash
-npm run build
-```
-
-The private GitHub repository is connected to Vercel Hobby. Production deploys from `main`; preview deploys can be created for other branches. Set the two Supabase environment variables in Vercel for Production and Preview. No paid API or custom domain is required.
-
-## Project map
-
-```text
-src/app/                 Public pages, admin routes, metadata, sitemap
-src/components/          Shared header, theme, post editor, content UI
-src/lib/supabase/        Browser and server Supabase clients
-supabase/migrations/     PostgreSQL schema, policies, starter categories
-references/              Supplied public and admin UI references
-docs/                    Content backup instructions
-```
-
-See [`IMPLEMENTATION_PLAN.md`](./IMPLEMENTATION_PLAN.md) for product scope and delivery notes. See [`docs/content-backups.md`](./docs/content-backups.md) for manual database and Storage backup guidance.
+The site uses the default Vercel address and does not depend on a paid API or custom domain.
 
 ---
 

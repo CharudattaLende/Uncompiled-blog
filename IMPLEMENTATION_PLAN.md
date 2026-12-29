@@ -15,7 +15,7 @@
 4. **Implemented and connected.** Apply the Supabase migration, configure Auth and Storage access policies, and link the single owner. The app has no sign-up page; public sign-ups are disabled in Supabase Auth settings.
 5. **Implemented.** Add server-side validation, accessible form labels, metadata, dynamic sitemap and robots routes, and manual content backup instructions.
 6. **Production deployed.** `npm run build` succeeds. The code is in the private GitHub repository `CharudattaLende/Uncompiled`, connected to Vercel Hobby, and deployed at `https://uncompiled-five.vercel.app/`. The homepage and admin login route were verified in production. A local post save previously failed while the sandbox blocked outbound Supabase traffic (`EACCES`); CRUD should be confirmed from the deployed owner dashboard when the owner is ready to publish.
-7. **Visual refinement and project documentation.** Add the personal header identity, tune the light/dark palette and editorial styling, and document the architecture, setup, deployment, and owner access in this README.
+7. **Visual refinement and project documentation.** Add the personal header identity, tune the light/dark palette and editorial styling, and keep the GitHub README visitor-facing with a full-project architecture diagram. Detailed system and access flows live in `docs/architecture.md`.
 
 ## Reference status
 
