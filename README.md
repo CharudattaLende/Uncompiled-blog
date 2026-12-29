@@ -22,9 +22,9 @@ npm install
 npm run dev
 ```
 
-Copy `.env.example` to `.env.local` when Supabase is configured. Do not commit keys. Apply the SQL migrations in `supabase/migrations` before using `/admin`. The app prefers Supabase's publishable key and accepts the legacy anon key for compatibility.
+Copy `.env.example` to `.env.local` when Supabase is configured. Do not commit keys. Apply the SQL migrations in `supabase/migrations` before using `/admin`. The app prefers Supabase's publishable key and accepts the legacy anon key for compatibility. `NEXT_PUBLIC_SITE_URL` is optional; leave it unset for local development, or set it to the final HTTPS URL if you later configure hosting.
 
-The first owner user must be created in Supabase Auth, public sign-ups disabled in Supabase Auth settings, then the owner's UUID inserted into `public.site_owners` from the Supabase SQL editor. The app intentionally has no sign-up route. Example bootstrap SQL after creating that Auth user:
+The owner user is created in Supabase Auth and linked to `public.site_owners`. Disable public sign-ups in Supabase Auth settings to keep the admin single-owner. The app intentionally has no sign-up route. For a fresh project, the owner can be linked from the Supabase SQL editor with:
 
 ```sql
 insert into public.site_owners (user_id) values ('AUTH_USER_UUID');
@@ -37,3 +37,7 @@ This directory is its own Git repository. After creating an empty GitHub reposit
 ## Project plan
 
 See [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md).
+
+## Content backup
+
+Manual database and Storage export steps are in [docs/content-backups.md](./docs/content-backups.md). Drafts are private writing; keep exported files private.

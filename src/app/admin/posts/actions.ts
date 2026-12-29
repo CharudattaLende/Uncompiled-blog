@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 
 const postSchema = z.object({
   title: z.string().trim().min(1).max(180),
-  slug: z.string().trim().min(1).max(180).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  slug: z.string().trim().max(180).default(""),
   excerpt: z.string().trim().max(400).default(""),
   category_id: z.string().uuid().optional().or(z.literal("")),
   content: z.string().max(1_000_000),
@@ -23,6 +23,13 @@ export async function savePost(formData: FormData) {
   const result = postSchema.safeParse(Object.fromEntries(formData));
   if (!result.success) redirect("/admin/posts?error=invalid");
   const values = result.data;
+  const slug = (values.slug || values.title)
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) redirect("/admin/posts/new?error=slug");
   let content: unknown;
   try { content = JSON.parse(values.content); } catch { redirect("/admin/posts?error=content"); }
 
@@ -35,7 +42,7 @@ export async function savePost(formData: FormData) {
   }
   const payload = {
     title: values.title,
-    slug: values.slug,
+    slug,
     excerpt: values.excerpt,
     category_id: values.category_id || null,
     content,
@@ -49,11 +56,15 @@ export async function savePost(formData: FormData) {
   };
   const query = id ? supabase.from("posts").update(payload).eq("id", id) : supabase.from("posts").insert(payload);
   const { error } = await query;
-  if (error) redirect(`/admin/posts${id ? `/${id}` : "/new"}?error=save`);
+  if (error) {
+    console.error("Uncompiled could not save a post:", { code: error.code, message: error.message, details: error.details, hint: error.hint });
+    const reason = error.code === "23505" ? "duplicate-slug" : error.code === "42501" ? "permission" : "save";
+    redirect(`/admin/posts${id ? `/${id}` : "/new"}?error=${reason}`);
+  }
 
   revalidatePath("/");
   revalidatePath("/writing");
-  revalidatePath(`/writing/${values.slug}`);
+  revalidatePath(`/writing/${slug}`);
   revalidatePath("/admin");
   revalidatePath("/admin/posts");
   redirect("/admin/posts?saved=1");

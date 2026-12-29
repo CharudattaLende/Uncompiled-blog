@@ -9,12 +9,12 @@
 
 ## Delivery stages
 
-1. Confirm visual details against the provided public and admin references; establish shared typography, colors, spacing, and responsive behavior.
-2. Build public pages and reusable content components with realistic placeholder content clearly separated from the owner's final writing.
-3. Build the admin interface and Tiptap authoring flow.
-4. Add Supabase migrations, data access, authentication, storage, and row-level security. Keep the owner identity allowlisted; public reads return published content only.
-5. Add validation, accessible states, metadata, sitemap/robots, and content export/backup instructions.
-6. Verify local build and publishing flows. Configure GitHub, Supabase, and Vercel only with the owner's account actions and approval.
+1. **Implemented.** Confirm visual details against the supplied admin reference and available public reference material; establish shared typography, colors, spacing, responsive layouts, and theme switching.
+2. **Implemented.** Build public pages and reusable content components with starter copy and clear empty states while waiting for the owner's final writing.
+3. **Implemented.** Build the private admin interface, Tiptap authoring form, post lifecycle controls, category management, featured media, site settings, and SEO fields.
+4. **Implemented locally and connected to the project.** Apply the Supabase migration, configure Auth and Storage access policies, and link the single owner. The app has no sign-up page; disable public sign-ups in Supabase Auth settings before launch.
+5. **Implemented.** Add server-side validation, accessible form labels, metadata, dynamic sitemap and robots routes, and manual content backup instructions.
+6. **Build verified.** `npm run build` succeeds. The local development server is running. A save attempt failed because the sandbox blocked outbound Supabase traffic (`EACCES`); the server was restarted with Supabase network access. Reconfirm a post save when returning to the publishing flow. GitHub and Vercel remain unconnected pending the owner's repository and deployment choices.
 
 ## Reference status
 
@@ -46,8 +46,8 @@
 
 ## Decisions still needed during implementation
 
-- Owner sign-in email and recovery method.
-- Final About/Now content, social links, and category copy.
-- Whether Reading shelf and photo journeys are post categories or dedicated managed collections.
-- Exact public reference image fidelity and any interactions not visible in the supplied screenshots.
+- Final About/Now content and social links; these are editable in the admin settings page.
+- Reading notes and journeys use the `Reading & Discoveries` and `Life Beyond Code` categories, with dedicated public archive pages.
+- Exact public reference image fidelity is limited because the complete public screenshot was not available locally; the provided admin screenshot and public title treatment were used.
 - GitHub repository name and visibility, chosen when the remote is created.
+- Vercel project connection and deployment, only after the owner approves.

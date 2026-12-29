@@ -1,5 +1,6 @@
 import { PostEditor } from "@/components/post-editor";
 import { CoverImageField } from "@/components/cover-image-field";
+import { PostTitleSlugFields } from "@/components/post-title-slug-fields";
 import { savePost } from "@/app/admin/posts/actions";
 
 type Category = { id: string; name: string };
@@ -13,8 +14,7 @@ export function AdminPostForm({ categories, post }: { categories: Category[]; po
   return <form action={savePost} className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
     {post && <input name="id" type="hidden" value={post.id} />}
     <div className="space-y-6">
-      <label className="block text-sm">Post title<input className="mt-2 w-full border border-[var(--sand)] bg-[var(--paper)] px-4 py-3 font-serif text-2xl outline-none focus:border-[var(--olive)]" defaultValue={post?.title} maxLength={180} name="title" placeholder="A title worth keeping" required /></label>
-      <label className="block text-sm">Slug<input className="mt-2 w-full border border-[var(--sand)] bg-[var(--paper)] px-3 py-3 font-mono text-sm outline-none focus:border-[var(--olive)]" defaultValue={post?.slug} maxLength={180} name="slug" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="a-title-worth-keeping" required /></label>
+      <PostTitleSlugFields initialTitle={post?.title} initialSlug={post?.slug} />
       <label className="block text-sm">Short description<textarea className="mt-2 min-h-20 w-full border border-[var(--sand)] bg-[var(--paper)] px-3 py-3 outline-none focus:border-[var(--olive)]" defaultValue={post?.excerpt} maxLength={400} name="excerpt" placeholder="A short introduction for the archive and search results." /></label>
       <div><p className="mb-2 text-sm">Content</p><input defaultValue={JSON.stringify(post?.content ?? { type: "doc", content: [{ type: "paragraph" }] })} name="content" type="hidden" /><PostEditor initialContent={post?.content} /></div>
       <label className="block text-sm">Image description<input className="mt-2 w-full border border-[var(--sand)] bg-[var(--paper)] px-3 py-3 outline-none focus:border-[var(--olive)]" defaultValue={post?.cover_image_alt} maxLength={240} name="cover_image_alt" placeholder="Describe the image for readers using assistive technology" /></label>
