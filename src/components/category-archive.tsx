@@ -1,8 +1,9 @@
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
+import { hasSupabaseConfig } from "@/lib/supabase/config";
 
 export async function CategoryArchive({ slug }: { slug: string }) {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return <p className="mt-12 border-t border-[var(--sand)] pt-5 text-sm text-[var(--stone)]">Connect Supabase to show published entries here.</p>;
+  if (!hasSupabaseConfig()) return <p className="mt-12 border-t border-[var(--sand)] pt-5 text-sm text-[var(--stone)]">Connect Supabase to show published entries here.</p>;
   const supabase = await createClient();
   const { data: category } = await supabase.from("categories").select("id").eq("slug", slug).maybeSingle();
   if (!category) return <p className="mt-12 border-t border-[var(--sand)] pt-5 text-sm text-[var(--stone)]">No category has been set up for this section yet.</p>;

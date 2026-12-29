@@ -22,7 +22,7 @@ npm install
 npm run dev
 ```
 
-Copy `.env.example` to `.env.local` when Supabase is configured. Do not commit secrets. Apply the SQL migrations in `supabase/migrations` before using `/admin`.
+Copy `.env.example` to `.env.local` when Supabase is configured. Do not commit keys. Apply the SQL migrations in `supabase/migrations` before using `/admin`. The app prefers Supabase's publishable key and accepts the legacy anon key for compatibility.
 
 The first owner user must be created in Supabase Auth, public sign-ups disabled in Supabase Auth settings, then the owner's UUID inserted into `public.site_owners` from the Supabase SQL editor. The app intentionally has no sign-up route. Example bootstrap SQL after creating that Auth user:
 

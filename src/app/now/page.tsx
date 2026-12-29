@@ -1,12 +1,13 @@
 import { PageFrame } from "@/components/page-frame";
 import { createClient } from "@/lib/supabase/server";
+import { hasSupabaseConfig } from "@/lib/supabase/config";
 
 const starter: [string, string][] = [["Reading", "Books on habits, psychology and life"], ["Building", "Personal projects and applications"], ["Learning", "Computer science and engineering"], ["Exploring", "AI research and emerging technology"]];
 
 export default async function NowPage() {
   let sections: [string, string][] = starter;
   let updated = "";
-  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+  if (hasSupabaseConfig()) {
     const supabase = await createClient();
     const { data } = await supabase.from("site_settings").select("value").eq("key", "now").maybeSingle();
     const value = data?.value && typeof data.value === "object" ? data.value as Record<string, unknown> : {};

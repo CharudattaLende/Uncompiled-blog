@@ -1,12 +1,13 @@
 import { PageFrame } from "@/components/page-frame";
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
+import { hasSupabaseConfig } from "@/lib/supabase/config";
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q = "" } = await searchParams;
   const query = q.trim().slice(0, 120);
   let results: { id: string; title: string; slug: string; excerpt: string; published_at: string }[] = [];
-  if (query && process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+  if (query && hasSupabaseConfig()) {
     const supabase = await createClient();
     const { data } = await supabase.rpc("search_published_posts", { search_query: query });
     results = data ?? [];

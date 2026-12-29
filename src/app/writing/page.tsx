@@ -1,9 +1,10 @@
 import { PageFrame } from "@/components/page-frame";
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
+import { hasSupabaseConfig } from "@/lib/supabase/config";
 
 export default async function WritingPage() {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+  if (!hasSupabaseConfig()) {
     return <PageFrame eyebrow="The journal" title="Writing"><p className="mt-6 max-w-xl text-lg leading-8 text-[var(--stone)]">Thoughts, experiments, lessons and experiences. Published entries will appear here.</p><div className="mt-12 border-t border-[var(--sand)] pt-5 text-sm text-[var(--stone)]">The archive is ready for its first published story.</div></PageFrame>;
   }
   const supabase = await createClient();

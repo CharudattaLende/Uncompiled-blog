@@ -1,12 +1,13 @@
 import { PageFrame } from "@/components/page-frame";
 import { createClient } from "@/lib/supabase/server";
+import { hasSupabaseConfig } from "@/lib/supabase/config";
 
 export default async function AboutPage() {
   let name = "Charudatta";
   let tagline = "Still becoming.";
   let bio = "I’m Charudatta, a curious engineering student collecting thoughts, experiments, lessons and experiences as I go.\n\nThis site is a personal journal: a place to think in public, stay curious and remember the small things worth keeping.";
   let social: string[] = [];
-  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+  if (hasSupabaseConfig()) {
     const supabase = await createClient();
     const { data } = await supabase.from("site_settings").select("value").eq("key", "profile").maybeSingle();
     const value = data?.value && typeof data.value === "object" ? data.value as Record<string, unknown> : {};

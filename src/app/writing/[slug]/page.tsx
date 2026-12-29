@@ -2,12 +2,13 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { RichContent } from "@/components/rich-content";
 import { createClient } from "@/lib/supabase/server";
+import { hasSupabaseConfig } from "@/lib/supabase/config";
 import Link from "next/link";
 
 type Props = { params: Promise<{ slug: string }> };
 
 async function getPost(slug: string) {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return null;
+  if (!hasSupabaseConfig()) return null;
   const supabase = await createClient();
   const { data } = await supabase.from("posts").select("*,categories(name,slug)").eq("slug", slug).eq("status", "published").maybeSingle();
   return data;

@@ -1,6 +1,7 @@
 import { ThemeToggle } from "@/components/theme-toggle";
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
+import { hasSupabaseConfig } from "@/lib/supabase/config";
 
 const categories = [
   ["01", "Thoughts & Perspectives", "Questions, observations, and reflections."],
@@ -21,7 +22,7 @@ export default async function Home() {
   let recentEntries: { id: string; title: string; slug: string; excerpt: string; category: string; date: string }[] = [];
   let featuredStory: { title: string; slug: string; excerpt: string; image: string | null; alt: string } | null = null;
   let passingThought: { title: string; slug: string } | null = null;
-  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+  if (hasSupabaseConfig()) {
     const supabase = await createClient();
     const { data: posts } = await supabase.from("posts").select("id,title,slug,excerpt,featured,cover_image_path,cover_image_alt,published_at,categories(name,slug)").eq("status", "published").order("published_at", { ascending: false }).limit(20);
     const rows = (posts ?? []) as { id: string; title: string; slug: string; excerpt: string; featured: boolean; cover_image_path: string | null; cover_image_alt: string; published_at: string | null; categories: { name: string; slug: string } | { name: string; slug: string }[] | null }[];
