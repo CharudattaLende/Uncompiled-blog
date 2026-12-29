@@ -36,7 +36,7 @@ export function PostEditor({ initialContent }: { initialContent?: Record<string,
   useEffect(() => {
     if (!editor) return;
     const form = editor.view.dom.closest("form");
-    const field = form?.querySelector<HTMLInputElement>("[name=content]");
+    const field = form?.querySelector("[name=content]") as HTMLInputElement | null | undefined;
     const sync = () => { if (field) field.value = JSON.stringify(editor.getJSON()); };
     sync();
     editor.on("update", sync);

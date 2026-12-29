@@ -10,7 +10,7 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
   const query = await searchParams;
   const supabase = await createClient();
   const { data } = await supabase.from("site_settings").select("key,value").in("key", ["profile", "now"]);
-  const rows = Object.fromEntries((data ?? []).map((row) => [row.key, row.value]));
+  const rows = Object.fromEntries((data ?? []).map((row: { key: string; value: unknown }) => [row.key, row.value]));
   const profile = asRecord(rows.profile);
   const now = asRecord(rows.now);
   const sections = Array.isArray(now.sections) ? now.sections.map(asRecord) : [];
