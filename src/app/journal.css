@@ -19,14 +19,16 @@
 .journal section {padding:clamp(24px,3.5cqw,38px) 0;border-bottom:1px solid var(--sand)}
 .journal .j-intro {padding:clamp(32px,5cqw,56px) 0}
 .j-intro h1,.j-feature h2 {font-size:min(8.4cqw,76px);line-height:1.18;letter-spacing:-.01em;margin:1.5cqw 0 3cqw}
-.j-intro em {color:var(--stone)}
+.journal .j-intro h1 {margin:0;font-weight:600;letter-spacing:-.035em}
+.journal .j-intro h2 {margin:8px 0 20px;font:italic clamp(23px,4.9cqw,46px)/1.2 Georgia,serif;color:var(--stone);text-wrap:balance}
+.j-intro p {max-width:68ch;line-height:1.7;text-wrap:pretty}
 .journal section:not(.j-index,.j-feature) > a:last-child:not(.j-quote),.j-feature a > span:last-child {display:inline-block;margin-top:10px;font-weight:500}
 .journal img {display:block;width:100%;object-fit:cover;background:var(--card);margin-bottom:12px}
 .journal .j-feature > a:last-child {display:block;margin-top:18px;font-weight:400}
 .j-feature img {aspect-ratio:16/9;margin-bottom:24px}
 .j-feature h2 {font-size:clamp(34px,7.7cqw,80px);margin-top:2cqw}
 .j-row {justify-content:space-between;margin-bottom:18px}
-.journal h2:not(.j-feature h2),.journal footer > a {font-size:24px;font-weight:550}
+.journal h2:not(.j-feature h2,.j-intro h2),.journal footer > a {font-size:24px;font-weight:550}
 .j-row a,.j-grid p,.j-index p,.j-now a,.journal footer,.j-strip {font-size:14px;color:var(--stone)}
 .j-grid,.j-strip {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
 .j-grid img {aspect-ratio:4/3}
@@ -57,7 +59,6 @@
   .j-grid p,.j-strip {font-size:12px}
   .j-now div {display:grid;grid-template-columns:18px 1fr;gap:0 8px}
   .j-now p {grid-column:2;text-align:left;margin:0;font-size:14px}
-  .j-intro h1 {margin:12px 0 18px}
 }
 .journal a svg {display:inline-block;vertical-align:middle}
 
@@ -94,7 +95,7 @@ html[data-theme=dark] .masthead .theme-button .sun {display:block}
   .j-tools a:not(.compact-brand),.masthead .theme-button {width:40px}
   .j-sub {margin-bottom:22px}
   .j-intro h1 {font-size:8.6cqw}
-  .journal h2:not(.j-feature h2) {font-size:21px}
+  .journal h2:not(.j-feature h2,.j-intro h2) {font-size:21px}
   .journal .j-index a,.journal .j-index a:last-child {gap:12px}
   .j-row a {font-size:13px}
   .j-grid:has(a) {grid-template-columns:1fr;gap:22px}

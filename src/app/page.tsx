@@ -77,9 +77,9 @@ export default async function Home() {
   return <main className="journal">
     <SiteHeader />
     <section className="j-intro">
-      <small>A little corner of the internet</small>
-      <h1>An unfinished mind.<br/><em>An unfolding journey.</em></h1>
-      <p>An evolving collection of thoughts, experiments, lessons and experiences from a curious engineering student.</p>
+      <h1>Hey, I&apos;m Charudatta.</h1>
+      <h2>Engineer, builder, and curious mind.</h2>
+      <p>I enjoy exploring technology, building products, solving problems, and learning along the way. This is my little corner of the internet where I share ideas, experiences, and things worth talking about.</p>
       <Link href="/about">More about me <ArrowUpRight size={15} aria-hidden="true" /></Link>
     </section>
     {feature ? <section className="j-feature">
