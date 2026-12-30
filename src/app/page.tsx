@@ -92,15 +92,12 @@ export default async function Home() {
     <main className="reader journal-home">
       <SiteHeader home />
       <section className="intro">
-        <p className="kicker">A little corner of the internet</p>
-        <h1>
-          An unfinished mind.
-          <br />
-          <em>An unfolding journey.</em>
-        </h1>
+        <h1>Hey, I&apos;m Charudatta.</h1>
+        <h2>Engineer, builder, and curious mind.</h2>
         <p>
-          An evolving collection of thoughts, experiments, lessons and
-          experiences from a curious engineering student.
+          I enjoy exploring technology, building products, solving problems, and
+          learning along the way. This is my little corner of the internet where
+          I share ideas, experiences, and things worth talking about.
         </p>
         <Link href="/about">
           More about me <ArrowUpRight size={15} />
