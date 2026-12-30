@@ -1,27 +1,31 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Search } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 
+const navigation = [
+  ["Home", "/"], ["Writing", "/writing"], ["Books", "/books"],
+  ["Journeys", "/journeys"], ["Notes", "/writing/category/research"],
+  ["Now", "/now"], ["About", "/about"],
+];
+
 export function SiteHeader() {
-  return (
-    <header className="site-header">
-      <Link aria-label="Charudatta Lende — Uncompiled home" className="site-brand" href="/">
-        <span aria-hidden="true" className="brand-mark"><span>CL</span><i /></span>
-        <span className="brand-copy">
-          <span className="brand-owner">Charudatta Lende</span>
-          <span className="brand-title">uncompiled<span>.</span></span>
-        </span>
-      </Link>
-      <div className="header-tools">
-        <nav aria-label="Main navigation" className="site-nav">
-          <Link href="/writing">Writing</Link>
-          <Link href="/books">Books</Link>
-          <Link href="/journeys">Journeys</Link>
-          <Link href="/now">Now</Link>
-          <Link href="/about">About</Link>
-          <Link href="/search">Search</Link>
-        </nav>
-        <ThemeToggle />
-      </div>
-    </header>
-  );
+  const path = usePathname();
+  const home = path === "/";
+  return <header className={home ? "masthead" : "masthead compact"}>
+    <div className="j-tools">
+      {home ? <small>Personal journal · Est. 2026</small> :
+        <Link className="compact-brand" href="/">uncompiled.</Link>}
+      <Link aria-label="Search" href="/search"><Search size={18}/></Link>
+      <ThemeToggle />
+    </div>
+    {home && <>
+      <Link className="j-brand" href="/">uncompiled.</Link>
+      <p className="j-sub">A life in progress</p>
+    </>}
+    <nav aria-label="Main navigation">{navigation.map(([name,href]) =>
+      <Link href={href} key={href} aria-current={path === href ? "page" : undefined}>{name}</Link>)}</nav>
+  </header>;
 }

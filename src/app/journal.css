@@ -1,6 +1,3 @@
-html:has(.journal):not([data-theme="dark"]) {
-  --paper:#f9f8f5; --ink:#252520; --stone:#706f66; --sand:#dbd9d1; --card:#eeece5;
-}
 .journal {
   max-width: 1000px; padding: 0 4%; margin: auto;
   box-sizing: content-box; font: 17px/1.55 "Segoe UI",Arial,sans-serif;
@@ -9,21 +6,21 @@ html:has(.journal):not([data-theme="dark"]) {
 .journal small,.j-sub {display:block;color:var(--stone);text-transform:uppercase;font-size:13px}
 .journal p {color:var(--stone)}
 .journal a:hover {color:var(--olive);text-decoration:underline;text-underline-offset:4px}
-.j-tools,.j-row,.j-index a,.j-now div,.journal footer div,.journal nav {display:flex;align-items:center}
+.j-tools,.j-row,.j-index a,.j-now div,.journal footer div,.masthead nav {display:flex;align-items:center}
 .j-tools {padding:16px 0}
 .j-tools small {margin-right:auto}
-.j-tools a,.journal .theme-button,.journal footer div a {display:grid;place-items:center;width:36px;height:40px}
-.journal .theme-button {background:none;border:none;padding:0;font-size:0;cursor:pointer}
-.journal .theme-button span {font-size:22px}
+.j-tools a:not(.compact-brand),.masthead .theme-button,.journal footer div a {display:grid;place-items:center;width:36px;height:40px}
+.masthead .theme-button {background:none;border:none;padding:0;font-size:0;cursor:pointer}
+.masthead .theme-button span {font-size:22px}
 .journal .j-brand,.j-intro h1,.j-feature h2,.j-quote blockquote {font-family:Georgia,"Times New Roman",serif;font-weight:400}
-.journal .j-brand {display:block;text-align:center;font-size:18cqw;line-height:1.15;letter-spacing:-.047em;padding:3cqw 0 0.7cqw;text-decoration:none}
-.j-sub {text-align:center;font-size:clamp(12px,3cqw,31px);letter-spacing:.29em;margin:0 0 6cqw}
-.journal nav {justify-content:center;gap:clamp(10px,2.4cqw,26px);font-size:clamp(12px,2.5cqw,15px);padding:clamp(16px,3cqw,32px) 0;border-block:1px solid var(--sand);flex-wrap:wrap}
+.journal .j-brand {display:block;text-align:center;font-size:min(18cqw,154px);line-height:1.15;letter-spacing:-.047em;padding:1.6cqw 0 .7cqw;text-decoration:none}
+.j-sub {text-align:center;font-size:clamp(12px,3cqw,31px);letter-spacing:.29em;margin:0 0 4cqw}
+.masthead nav {justify-content:center;gap:clamp(10px,2.4cqw,26px);font-size:clamp(12px,2.5cqw,15px);padding:clamp(10px,1.3cqw,18px) 0;border-block:1px solid var(--sand);flex-wrap:wrap}
 .journal section {padding:clamp(24px,3.5cqw,38px) 0;border-bottom:1px solid var(--sand)}
 .journal .j-intro {padding:clamp(32px,5cqw,56px) 0}
-.j-intro h1,.j-feature h2 {font-size:8.4cqw;line-height:1.18;letter-spacing:-.01em;margin:1.5cqw 0 3cqw}
+.j-intro h1,.j-feature h2 {font-size:min(8.4cqw,76px);line-height:1.18;letter-spacing:-.01em;margin:1.5cqw 0 3cqw}
 .j-intro em {color:var(--stone)}
-.journal section > a:last-child:not(.j-quote),.j-feature span {display:inline-block;margin-top:10px;font-weight:500}
+.journal section:not(.j-index,.j-feature) > a:last-child:not(.j-quote),.j-feature a > span:last-child {display:inline-block;margin-top:10px;font-weight:500}
 .journal img {display:block;width:100%;object-fit:cover;background:var(--card);margin-bottom:12px}
 .journal .j-feature > a:last-child {display:block;margin-top:18px;font-weight:400}
 .j-feature img {aspect-ratio:16/9;margin-bottom:24px}
@@ -41,10 +38,10 @@ html:has(.journal):not([data-theme="dark"]) {
 .journal .j-index a,.journal .j-index a:last-child {display:flex;padding:clamp(20px,3.4cqw,36px) 0;gap:18px;margin:0;font-weight:400}
 .j-index a+a {border-top:1px solid var(--sand)}
 .j-index span {margin-left:auto;color:var(--stone)}
-.j-strip {grid-template-columns:repeat(auto-fit,minmax(29%,1fr));gap:1.5%;margin:18px 0;color:var(--ink)}
-.j-strip img {aspect-ratio:2/3;object-fit:contain}
+.j-strip {grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 1.5%;margin:18px 0;color:var(--ink)}
+.journal .j-strip img {aspect-ratio:2/3;object-fit:contain}
 .j-photos {gap:5px}
-.j-photos img {aspect-ratio:3/4;object-fit:cover;margin:0;max-height:500px}
+.journal .j-strip.j-photos img {aspect-ratio:3/4;object-fit:cover;margin:0;max-height:500px}
 .j-now div {gap:10px;margin:15px 0;font-size:15px}
 .j-now h3 {font-size:17px}
 .j-now p {margin-left:auto;text-align:right}
@@ -63,3 +60,44 @@ html:has(.journal):not([data-theme="dark"]) {
   .j-intro h1 {margin:12px 0 18px}
 }
 .journal a svg {display:inline-block;vertical-align:middle}
+
+.reader {margin:auto;max-width:1080px;padding:0 4% 32px;overflow-wrap:anywhere;container-type:inline-size}
+.reader h1 {line-height:1.1}
+.reader section {min-width:0}
+.compact-brand {margin-right:auto;font:30px Georgia,serif;letter-spacing:-.055em}
+.masthead .theme-button {display:grid;place-items:center}
+.masthead .theme-button .sun,html[data-theme=dark] .masthead .theme-button .moon {display:none}
+html[data-theme=dark] .masthead .theme-button .sun {display:block}
+.masthead nav a {display:flex;align-items:center;min-height:40px}
+.masthead nav a[aria-current] {text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--olive)}
+.j-tools a:hover,.j-tools button:hover {color:var(--olive)}
+.journal a:focus-visible,.reader a:focus-visible,button:focus-visible {outline:2px solid var(--olive);outline-offset:3px}
+.journal .empty-cover,.cover-fallback {display:grid;place-items:center;background:var(--card);color:var(--stone);border:1px solid var(--sand);aspect-ratio:4/3}
+.journal .j-feature .empty-cover {margin:18px 0;aspect-ratio:16/9}
+.journal .empty-cover + h2 {font-size:clamp(26px,5cqw,52px);margin-bottom:0}
+.journal .j-photos .empty-cover,.j-photos .cover-fallback {aspect-ratio:3/4}
+.empty-caption {grid-column:1/-1;margin-top:-6px}
+.j-strip:not(.j-photos) .cover-fallback {aspect-ratio:2/3;text-align:center;padding:6%;font:clamp(16px,3cqw,32px)/1.2 Georgia,serif;margin-bottom:12px}
+.j-strip a {min-width:0}
+.reader .book-list {margin-top:32px}
+.book-list img {display:block;width:100%;margin-bottom:12px;background:var(--card)}
+.journal .j-quote div {color:var(--stone)}
+.journal .j-index a {min-height:70px}
+.journal .j-index a div {min-width:0}
+.journal .j-index a span {flex:none}
+.journal .j-now div {min-width:0}
+.journal .j-now h3 {min-width:0}
+.journal .j-now svg {flex-shrink:0}
+@media(max-width:600px){
+  .masthead nav {gap:0;justify-content:space-between;font-size:clamp(11px,3.5cqw,14px);padding:4px 0}
+  .j-tools {padding:9px 0}
+  .j-tools a:not(.compact-brand),.masthead .theme-button {width:40px}
+  .j-sub {margin-bottom:22px}
+  .j-intro h1 {font-size:8.6cqw}
+  .journal h2:not(.j-feature h2) {font-size:21px}
+  .journal .j-index a,.journal .j-index a:last-child {gap:12px}
+  .j-row a {font-size:13px}
+  .j-grid:has(a) {grid-template-columns:1fr;gap:22px}
+  .j-grid img {aspect-ratio:16/10}
+  .j-grid h3 {font-size:19px}
+}

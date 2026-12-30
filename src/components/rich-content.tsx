@@ -42,14 +42,14 @@ function renderNode(node: ContentNode, index: number): ReactNode {
     case "orderedList": return <ol className="my-6 list-decimal space-y-2 pl-6 leading-7" key={key}>{children}</ol>;
     case "listItem": return <li key={key}>{children}</li>;
     case "blockquote": return <blockquote className="my-8 border-l-2 border-[var(--olive)] pl-5 font-serif text-xl italic text-[var(--stone)]" key={key}>{children}</blockquote>;
-    case "codeBlock": return <pre className="my-6 overflow-x-auto bg-[var(--card)] p-4 text-sm"><code>{children}</code></pre>;
+    case "codeBlock": return <pre key={key} className="my-6 overflow-x-auto bg-[var(--card)] p-4 text-sm"><code>{children}</code></pre>;
     case "horizontalRule": return <hr className="my-10 border-[var(--sand)]" key={key} />;
     case "hardBreak": return <br key={key} />;
     case "image": {
       const src = safeHref(node.attrs?.src);
       if (!src) return null;
       const alt = typeof node.attrs?.alt === "string" ? node.attrs.alt : "";
-      return <figure className="my-8" key={key}><img alt={alt} className="h-auto max-h-[42rem] w-full object-cover" src={src} />{alt && <figcaption className="mt-2 text-center text-xs text-[var(--stone)]">{alt}</figcaption>}</figure>;
+      return <figure className="my-8" key={key}><img alt={alt} className="h-auto max-h-[42rem] w-full object-contain" src={src} />{alt && <figcaption className="mt-2 text-center text-xs text-[var(--stone)]">{alt}</figcaption>}</figure>;
     }
     default: return <>{children}</>;
   }

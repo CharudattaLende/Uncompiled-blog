@@ -1,20 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Moon, Sun } from "lucide-react";
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState(false);
-  useEffect(() => {
-    const saved = window.localStorage.getItem("uncompiled-theme");
-    const useDark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-    document.documentElement.dataset.theme = useDark ? "dark" : "light";
-    setDark(useDark);
-  }, []);
   function toggle() {
-    const next = !dark;
-    document.documentElement.dataset.theme = next ? "dark" : "light";
-    window.localStorage.setItem("uncompiled-theme", next ? "dark" : "light");
-    setDark(next);
+    const root = document.documentElement;
+    const theme = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = theme;
+    try { localStorage.setItem("uncompiled-theme", theme); } catch { /* Storage may be disabled. */ }
   }
-  return <button aria-label={`Switch to ${dark ? "light" : "dark"} mode`} className="theme-button" onClick={toggle} type="button"><span aria-hidden="true">{dark ? "☼" : "◐"}</span>{dark ? "Light" : "Dark"}</button>;
+  return <button type="button" className="theme-button" aria-label="Toggle light and dark mode" onClick={toggle}>
+    <Moon size={18} className="moon"/><Sun size={18} className="sun"/>
+  </button>;
 }
