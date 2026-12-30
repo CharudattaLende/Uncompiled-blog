@@ -1,31 +1,56 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Search } from "lucide-react";
-import { ThemeToggle } from "@/components/theme-toggle";
-
-const navigation = [
-  ["Home", "/"], ["Writing", "/writing"], ["Books", "/books"],
-  ["Journeys", "/journeys"], ["Notes", "/writing/category/research"],
-  ["Now", "/now"], ["About", "/about"],
-];
-
-export function SiteHeader() {
-  const path = usePathname();
-  const home = path === "/";
-  return <header className={home ? "masthead" : "masthead compact"}>
-    <div className="j-tools">
-      {home ? <small>Personal journal · Est. 2026</small> :
-        <Link className="compact-brand" href="/">uncompiled.</Link>}
-      <Link aria-label="Search" href="/search"><Search size={18}/></Link>
-      <ThemeToggle />
+import { Github, Linkedin, Mail, Search, Asterisk } from "lucide-react";
+import { contacts } from "@/lib/journal";
+import { ThemeToggle } from "./theme-toggle";
+import { Navigation } from "./navigation";
+async function Social({ footer = false }: { footer?: boolean }) {
+  const c = await contacts();
+  return (
+    <div className="social">
+      <a href={c.github} aria-label="GitHub">
+        <Github size={18} />
+      </a>
+      {c.linkedin && (
+        <a href={c.linkedin} aria-label="LinkedIn">
+          <Linkedin size={18} />
+        </a>
+      )}
+      {footer && c.email && (
+        <a href={c.email} aria-label="Email">
+          <Mail size={18} />
+        </a>
+      )}
     </div>
-    {home && <>
-      <Link className="j-brand" href="/">uncompiled.</Link>
-      <p className="j-sub">A life in progress</p>
-    </>}
-    <nav aria-label="Main navigation">{navigation.map(([name,href]) =>
-      <Link href={href} key={href} aria-current={path === href ? "page" : undefined}>{name}</Link>)}</nav>
-  </header>;
+  );
+}
+export function SiteHeader() {
+  return (
+    <header className="mast">
+      <Link className="signature" href="/">
+        <Asterisk strokeWidth={2.5} size={30} />
+        Charudatta
+      </Link>
+      <Navigation />
+      <div className="tools">
+        <Social />
+        <Link href="/search" aria-label="Search">
+          <Search size={18} />
+        </Link>
+        <ThemeToggle />
+      </div>
+    </header>
+  );
+}
+export function Footer() {
+  return (
+    <footer className="end">
+      <div>
+        <p>Thanks for reading.</p>
+        <small>
+          © {new Date().getFullYear()} Charudatta Lende · Uncompiled
+        </small>
+      </div>
+      <Social footer />
+    </footer>
+  );
 }

@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { createClient } from "@/lib/supabase/server";
+import { ownerClient } from "@/lib/owner";
 
 const schema = z.object({
   name: z.string().trim().min(1).max(80),
@@ -17,7 +17,7 @@ export async function saveSettings(formData: FormData) {
   const sections = Array.from({ length: 4 }, (_, index) => ({ title: String(formData.get(`now_title_${index}`) ?? ""), description: String(formData.get(`now_description_${index}`) ?? "") })).filter((item) => item.title || item.description);
   const parsed = schema.safeParse({ name: formData.get("name"), tagline: formData.get("tagline"), bio: formData.get("bio"), social: formData.get("social"), now: sections });
   if (!parsed.success) redirect("/admin/settings?error=invalid");
-  const supabase = await createClient();
+  const supabase = await ownerClient();
   const profile = { name: parsed.data.name, tagline: parsed.data.tagline, bio: parsed.data.bio, social: parsed.data.social };
   const now = { updated_at: new Date().toISOString(), sections: parsed.data.now };
   const [profileResult, nowResult] = await Promise.all([

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { AdminPostForm } from "@/components/admin-post-form";
-import { createClient } from "@/lib/supabase/server";
+import { ownerClient } from "@/lib/owner";
 import { deletePost } from "@/app/admin/posts/actions";
 import { ThemeToggle } from "@/components/theme-toggle";
 import Link from "next/link";
@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export default async function EditPostPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ error?: string }> }) {
   const [{ id }, query] = await Promise.all([params, searchParams]);
-  const supabase = await createClient();
+  const supabase = await ownerClient();
   const [{ data: post }, { data: categories }] = await Promise.all([
     supabase.from("posts").select("*").eq("id", id).maybeSingle(),
     supabase.from("categories").select("id,name").order("sort_order"),

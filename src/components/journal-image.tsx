@@ -1,22 +1,52 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
-export function JournalImage({src, alt, eager = false, fallback = "", className}: {
-  src: string; alt: string; eager?: boolean; fallback?: string; className?: string;
+export function JournalImage({
+  src,
+  alt,
+  eager = false,
+  fallback = "",
+  className,
+}: {
+  src: string;
+  alt: string;
+  eager?: boolean;
+  fallback?: string;
+  className?: string;
 }) {
   const [failed, setFailed] = useState("");
-  const [loaded, setLoaded] = useState("");
-  if (failed === src) return fallback ? <span className="cover-fallback">{fallback}</span> : null;
-  // Supabase storage hosts vary by deployment.
+  if (failed === src)
+    return fallback ? <span className="cover-fallback">{fallback}</span> : null;
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const props = { src, alt, className, onError: () => setFailed(src) };
+  if (
+    base &&
+    src.startsWith(
+      base.replace(/\/$/, "") + "/storage/v1/object/public/blog-media/",
+    )
+  ) {
+    return (
+      <Image
+        {...props}
+        alt={alt}
+        width={1440}
+        height={960}
+        sizes="(max-width: 740px) 100vw, 730px"
+        priority={eager}
+        style={{ height: className ? "auto" : undefined }}
+      />
+    );
+  }
+  // Signed media must never enter the permanent image optimization cache.
   // eslint-disable-next-line @next/next/no-img-element
-  return <img style={{visibility: loaded === src ? "visible" : "hidden"}} ref={node => {
-    if (node?.complete) {
-      if (node.naturalWidth > 1) setLoaded(src);
-      else setFailed(src);
-    }
-  }} className={className} src={src} alt={alt} loading={eager ? "eager" : "lazy"}
-    onError={() => setFailed(src)} onLoad={event => {
-      if (event.currentTarget.naturalWidth <= 1) setFailed(src); else setLoaded(src);
-    }} />;
+  return (
+    <img
+      {...props}
+      alt={alt}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+  );
 }

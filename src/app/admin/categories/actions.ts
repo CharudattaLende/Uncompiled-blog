@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { createClient } from "@/lib/supabase/server";
+import { ownerClient } from "@/lib/owner";
 
 const categorySchema = z.object({
   name: z.string().trim().min(1).max(80),
@@ -16,7 +16,7 @@ export async function saveCategory(formData: FormData) {
   const parsed = categorySchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) redirect("/admin/categories?error=invalid");
   const id = String(formData.get("id") ?? "");
-  const supabase = await createClient();
+  const supabase = await ownerClient();
   const query = id
     ? supabase.from("categories").update(parsed.data).eq("id", id)
     : supabase.from("categories").insert(parsed.data);
@@ -31,7 +31,7 @@ export async function saveCategory(formData: FormData) {
 export async function deleteCategory(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   if (!z.string().uuid().safeParse(id).success) redirect("/admin/categories?error=invalid");
-  const supabase = await createClient();
+  const supabase = await ownerClient();
   const { error } = await supabase.from("categories").delete().eq("id", id);
   if (error) redirect("/admin/categories?error=delete");
   revalidatePath("/");

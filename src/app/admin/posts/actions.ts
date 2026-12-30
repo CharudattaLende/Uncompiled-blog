@@ -2,8 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import {tags,minutes} from "@/lib/reading";
+import {upgraded} from "@/lib/journal";
 import { z } from "zod";
-import { createClient } from "@/lib/supabase/server";
+import { ownerClient } from "@/lib/owner";
 
 const postSchema = z.object({
   title: z.string().trim().min(1).max(180),
@@ -33,7 +35,7 @@ export async function savePost(formData: FormData) {
   let content: unknown;
   try { content = JSON.parse(values.content); } catch { redirect("/admin/posts?error=content"); }
 
-  const supabase = await createClient();
+  const supabase = await ownerClient();
   const id = String(formData.get("id") ?? "");
   let publishedAt: string | null = values.status === "published" ? new Date().toISOString() : null;
   if (id && values.status === "published") {
@@ -41,6 +43,7 @@ export async function savePost(formData: FormData) {
     publishedAt = previous?.published_at ?? publishedAt;
   }
   const payload = {
+    ...(await upgraded()?{tags:tags(String(formData.get("tags")||"")),reading_time:minutes(content)}:{}),
     title: values.title,
     slug,
     excerpt: values.excerpt,
@@ -73,7 +76,7 @@ export async function savePost(formData: FormData) {
 export async function deletePost(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   if (!z.string().uuid().safeParse(id).success) redirect("/admin/posts?error=invalid");
-  const supabase = await createClient();
+  const supabase = await ownerClient();
   const { error } = await supabase.from("posts").delete().eq("id", id);
   if (error) redirect(`/admin/posts/${id}?error=delete`);
   revalidatePath("/");

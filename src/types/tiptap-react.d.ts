@@ -3,6 +3,7 @@ declare module "@tiptap/react" {
 
   interface EditorChain {
     focus(): EditorChain;
+    toggleCodeBlock(): EditorChain;
     toggleBold(): EditorChain;
     toggleItalic(): EditorChain;
     toggleUnderline(): EditorChain;

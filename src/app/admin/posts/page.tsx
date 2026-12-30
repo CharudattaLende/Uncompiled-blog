@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { ownerClient } from "@/lib/owner";
 import { ThemeToggle } from "@/components/theme-toggle";
 import Link from "next/link";
 
@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminPostsPage({ searchParams }: { searchParams: Promise<{ saved?: string; deleted?: string; error?: string }> }) {
   const query = await searchParams;
-  const supabase = await createClient();
+  const supabase = await ownerClient();
   const { data: posts } = await supabase.from("posts").select("id,title,slug,status,updated_at").order("updated_at", { ascending: false });
   return <main className="mx-auto min-h-screen max-w-6xl px-6 py-8 sm:px-10">
     <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--sand)] pb-5"><Link className="font-serif text-2xl" href="/admin">uncompiled. <span className="font-sans text-sm text-[var(--stone)]">/ posts</span></Link><div className="flex items-center gap-3"><ThemeToggle /><Link className="bg-[var(--olive)] px-4 py-3 text-sm text-white" href="/admin/posts/new">New post +</Link></div></header>

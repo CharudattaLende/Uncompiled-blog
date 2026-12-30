@@ -3,7 +3,15 @@ import { createClient } from "@/lib/supabase/server";
 import { hasSupabaseConfig } from "@/lib/supabase/config";
 import { getSiteUrl } from "@/lib/site-url";
 
-const paths = ["", "/writing", "/books", "/journeys", "/now", "/about", "/search"];
+const paths = [
+  "",
+  "/writing",
+  "/thoughts",
+  "/about",
+  "/books",
+  "/journeys",
+  "/now",
+];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getSiteUrl();
@@ -16,21 +24,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!hasSupabaseConfig()) return staticEntries;
   const supabase = await createClient();
   const [{ data: posts }, { data: categories }] = await Promise.all([
-    supabase.from("posts").select("slug,updated_at").eq("status", "published"),
+    supabase
+      .from("posts")
+      .select("slug,updated_at")
+      .eq("status", "published")
+      .lte("published_at", new Date().toISOString()),
     supabase.from("categories").select("slug,updated_at"),
   ]);
 
   return [
     ...staticEntries,
-    ...(categories ?? []).map((category: { slug: string; updated_at: string }) => ({
-      url: `${baseUrl}/writing/category/${category.slug}`,
-      lastModified: new Date(category.updated_at),
-      changeFrequency: "monthly" as const,
-      priority: 0.5,
-    })),
+    ...(categories ?? []).map(
+      (category: { slug: string; updated_at: string }) => ({
+        url: `${baseUrl}/writing/category/${category.slug}`,
+        lastModified: Number.isFinite(Date.parse(category.updated_at))
+          ? new Date(category.updated_at)
+          : undefined,
+        changeFrequency: "monthly" as const,
+        priority: 0.5,
+      }),
+    ),
     ...(posts ?? []).map((post: { slug: string; updated_at: string }) => ({
       url: `${baseUrl}/writing/${post.slug}`,
-      lastModified: new Date(post.updated_at),
+      lastModified: Number.isFinite(Date.parse(post.updated_at))
+        ? new Date(post.updated_at)
+        : undefined,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),

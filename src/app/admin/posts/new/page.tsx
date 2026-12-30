@@ -1,5 +1,5 @@
 import { AdminPostForm } from "@/components/admin-post-form";
-import { createClient } from "@/lib/supabase/server";
+import { ownerClient } from "@/lib/owner";
 import { ThemeToggle } from "@/components/theme-toggle";
 import Link from "next/link";
 
@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export default async function NewPostPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const query = await searchParams;
-  const supabase = await createClient();
+  const supabase = await ownerClient();
   const { data: categories } = await supabase.from("categories").select("id,name").order("sort_order");
   return <main className="mx-auto max-w-6xl px-6 py-8 sm:px-10">
     <header className="flex items-center justify-between border-b border-[var(--sand)] pb-5"><Link className="font-serif text-2xl" href="/admin">uncompiled.</Link><div className="flex items-center gap-4"><ThemeToggle /><Link className="text-sm text-[var(--stone)]" href="/admin/posts">← All posts</Link></div></header>

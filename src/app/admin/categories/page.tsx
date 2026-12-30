@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { ownerClient } from "@/lib/owner";
 import { deleteCategory, saveCategory } from "./actions";
 import { ThemeToggle } from "@/components/theme-toggle";
 import Link from "next/link";
@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminCategoriesPage({ searchParams }: { searchParams: Promise<{ saved?: string; deleted?: string; error?: string }> }) {
   const query = await searchParams;
-  const supabase = await createClient();
+  const supabase = await ownerClient();
   const { data: categories } = await supabase.from("categories").select("id,name,slug,description,sort_order").order("sort_order");
   return <main className="mx-auto max-w-5xl px-6 py-8 sm:px-10">
     <header className="flex items-center justify-between border-b border-[var(--sand)] pb-5"><Link className="font-serif text-2xl" href="/admin">uncompiled. <span className="font-sans text-sm text-[var(--stone)]">/ categories</span></Link><div className="flex items-center gap-4"><ThemeToggle /><Link className="text-sm text-[var(--stone)]" href="/admin">← Dashboard</Link></div></header>
