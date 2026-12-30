@@ -1,0 +1,231 @@
+.journal-home {
+  container-type: inline-size;
+  width: min(95%, 960px);
+  font-size: clamp(15px, 1.9cqw, 18px);
+}
+.journal-home .kicker,
+.journal-home small,
+.journal-home .caption,
+.topics p,
+.doing p,
+.latest-title a,
+.doing > a {
+  color: var(--stone);
+  font:
+    400 clamp(12px, 1.55cqw, 15px)/1.5 "Segoe UI",
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+}
+.journal-home .kicker {
+  text-transform: uppercase;
+}
+.journal-home .intro {
+  padding: clamp(35px, 5.2cqw, 56px) 0;
+}
+.intro h1,
+.feature-story h3 {
+  font:
+    400 8.35cqw/1.21 Georgia,
+    serif;
+  letter-spacing: -0.018em;
+  margin: 1.4cqw 0 3cqw;
+  text-wrap: initial;
+}
+.intro em {
+  color: color-mix(in srgb, var(--stone) 90%, var(--paper));
+}
+.intro p:not(.kicker),
+.feature-story p:not(.kicker) {
+  color: var(--stone);
+  margin-bottom: 6px;
+}
+.intro a,
+.latest-title a,
+.doing > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.intro a,
+.feature-story span {
+  font-weight: 550;
+}
+.journal-home section a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.spread {
+  padding: clamp(22px, 3.5cqw, 36px) 0;
+  border-top: 1px solid var(--sand);
+}
+.spread > h2,
+.latest-title {
+  margin-bottom: clamp(14px, 2cqw, 20px);
+}
+.photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16/9;
+  width: 100%;
+  background: var(--card);
+  color: var(--stone);
+  overflow: hidden;
+}
+.photo img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  min-height: 0;
+}
+.feature-story .photo {
+  margin-bottom: 20px;
+}
+.feature-story h3 {
+  font-size: clamp(32px, 7.9cqw, 80px);
+}
+.feature-story span {
+  display: inline-block;
+  margin-top: 10px;
+}
+.latest-title,
+.topics > a,
+.doing > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.latest-title {
+  justify-content: space-between;
+}
+.latest-title h2,
+.doing h2,
+.topics h3,
+.tiles h3 {
+  font:
+    550 clamp(16px, 2.2cqw, 21px)/1.35 "Segoe UI",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.latest-title h2,
+.doing h2 {
+  font-size: clamp(20px, 2.65cqw, 26px);
+}
+.tiles,
+.strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 1.6%;
+}
+.tiles .photo {
+  aspect-ratio: 4/3;
+  margin-bottom: 9px;
+}
+.tiles .kicker {
+  font-size: clamp(10px, 1.45cqw, 14px);
+}
+.tiles h3 {
+  margin: 4px 0;
+}
+.reflection {
+  text-align: center;
+  background: var(--card);
+  padding: 22px 6%;
+}
+.reflection > span {
+  display: block;
+  font:
+    62px/1 Georgia,
+    serif;
+  height: 40px;
+  color: var(--stone);
+}
+.reflection blockquote {
+  font:
+    italic clamp(23px, 5.2cqw, 52px)/1.38 Georgia,
+    serif;
+  margin: 3cqw auto 4cqw;
+  max-width: 32ch;
+  text-wrap: balance;
+  white-space: pre-line;
+}
+.topics {
+  padding-bottom: 0;
+}
+.topics > h2 {
+  margin: 0;
+}
+.topics > a {
+  padding: clamp(20px, 3.4cqw, 35px) 0;
+}
+.topics > a + a {
+  border-top: 1px solid var(--sand);
+}
+.topics svg {
+  margin-left: auto;
+  flex: none;
+}
+.topics p {
+  margin-top: 5px;
+}
+.strip {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5%;
+}
+.shelf .photo {
+  aspect-ratio: 2/3;
+}
+.shelf img {
+  object-fit: contain;
+}
+.shelf span {
+  display: block;
+  margin-top: 7px;
+  font-size: clamp(12px, 1.6cqw, 16px);
+}
+.frames {
+  gap: 5px;
+}
+.frames .photo {
+  aspect-ratio: 3/4;
+}
+.journal-home .caption {
+  margin: 18px 0 10px;
+}
+.doing > div {
+  margin: 14px 0;
+}
+.doing p {
+  margin-left: auto;
+  text-align: right;
+}
+.doing strong {
+  font-weight: 500;
+}
+.doing svg {
+  color: var(--stone);
+}
+@media (max-width: 560px) {
+  .journal-home {
+    width: 92%;
+  }
+  .intro h1 {
+    margin: 14px 0 20px;
+  }
+  .tiles {
+    gap: 16px 10px;
+  }
+  .doing > div {
+    display: grid;
+    grid-template-columns: 16px 1fr;
+    gap: 2px 10px;
+  }
+  .doing p {
+    grid-column: 2;
+    margin: 0;
+    text-align: left;
+    font-size: 14px;
+  }
+}

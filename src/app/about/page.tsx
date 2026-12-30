@@ -9,9 +9,9 @@ export const metadata = {
 };
 export default async function AboutPage() {
   let name = "Charudatta";
-  let tagline = "Still becoming.";
+  let tagline = "Hey, I'm Charudatta.";
   let bio =
-    "I’m Charudatta, a curious engineering student collecting thoughts, experiments, lessons and experiences as I go.\n\nThis site is a personal journal: a place to think in public, stay curious and remember the small things worth keeping.";
+    "Engineer, builder, and curious mind.\n\nI enjoy exploring technology, building products, solving problems, and learning along the way. This is my little corner of the internet where I share ideas, experiences, and things worth talking about.";
   let social: string[] = [];
   if (hasSupabaseConfig()) {
     const supabase = await createClient();

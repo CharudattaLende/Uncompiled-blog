@@ -5,8 +5,13 @@ export function Navigation() {
   const path = usePathname();
   return (
     <nav aria-label="Main navigation">
-      {["Home", "Writing", "Thoughts", "About"].map((label) => {
-        const href = label === "Home" ? "/" : "/" + label.toLowerCase();
+      {["Home", "Writing", "Books", "Journeys", "Notes", "Now"].map((label) => {
+        const href =
+          label === "Home"
+            ? "/"
+            : label === "Notes"
+              ? "/thoughts"
+              : "/" + label.toLowerCase();
         return (
           <Link
             key={href}

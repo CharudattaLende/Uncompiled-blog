@@ -56,6 +56,7 @@ export async function articles(
   limit = 10,
   options: {
     featured?: boolean;
+    withCover?: boolean;
     without?: string[];
     category?: string;
     page?: number;
@@ -72,6 +73,7 @@ export async function articles(
     )
     .eq("status", "published")
     .lte("published_at", new Date().toISOString());
+  if (options.withCover) query = query.not("cover_image_path", "is", null);
   if (options.featured) query = query.eq("featured", true);
   if (options.category) query = query.eq("category_id", options.category);
   for (const id of options.without ?? []) query = query.neq("id", id);

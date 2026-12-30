@@ -534,3 +534,92 @@ button.bg-\[var\(--olive\)\] {
     width: 29px;
   }
 }
+.folio-top,
+.folio nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.folio-top {
+  padding: 12px 0;
+}
+.folio-top small,
+.folio > p {
+  text-transform: uppercase;
+  color: var(--stone);
+  font-size: 13px;
+}
+.folio-top > a {
+  font:
+    32px Georgia,
+    serif;
+  letter-spacing: -0.06em;
+}
+.folio nav {
+  justify-content: center;
+  gap: clamp(12px, 2.3vw, 28px);
+  font-size: 14px;
+  border-block: 1px solid var(--sand);
+  padding: 13px 0;
+}
+.folio nav a {
+  padding: 8px 0;
+}
+.folio nav a:hover,
+.colophon a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.folio .wordmark {
+  display: block;
+  text-align: center;
+  font:
+    18cqw/1.16 Georgia,
+    serif;
+  letter-spacing: -0.058em;
+  margin: 2cqw 0 0;
+}
+.folio > p {
+  text-align: center;
+  letter-spacing: 0.29em;
+  font-size: clamp(12px, 3cqw, 30px);
+  margin: 1cqw 0 6cqw;
+}
+.colophon {
+  text-align: center;
+  padding: 44px 0;
+  color: var(--stone);
+  font-size: 14px;
+  border-top: 1px solid var(--sand);
+}
+.colophon > a {
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 550;
+}
+.colophon .social {
+  justify-content: center;
+  margin: 8px 0;
+}
+.colophon em {
+  font:
+    italic 18px Georgia,
+    serif;
+}
+@media (max-width: 560px) {
+  .folio nav {
+    justify-content: space-between;
+    gap: 4px;
+    font-size: clamp(11px, 3.35vw, 14px);
+    padding: 6px 0;
+  }
+  .folio-top small {
+    font-size: 11px;
+  }
+  .folio-top {
+    padding: 6px 0;
+  }
+  .folio-top > a {
+    font-size: 26px;
+  }
+}
