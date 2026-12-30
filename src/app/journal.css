@@ -1,0 +1,65 @@
+html:has(.journal):not([data-theme="dark"]) {
+  --paper:#f9f8f5; --ink:#252520; --stone:#706f66; --sand:#dbd9d1; --card:#eeece5;
+}
+.journal {
+  max-width: 1000px; padding: 0 4%; margin: auto;
+  box-sizing: content-box; font: 17px/1.55 "Segoe UI",Arial,sans-serif;
+  overflow-wrap:anywhere; container-type:inline-size;
+}
+.journal small,.j-sub {display:block;color:var(--stone);text-transform:uppercase;font-size:13px}
+.journal p {color:var(--stone)}
+.journal a:hover {color:var(--olive);text-decoration:underline;text-underline-offset:4px}
+.j-tools,.j-row,.j-index a,.j-now div,.journal footer div,.journal nav {display:flex;align-items:center}
+.j-tools {padding:16px 0}
+.j-tools small {margin-right:auto}
+.j-tools a,.journal .theme-button,.journal footer div a {display:grid;place-items:center;width:36px;height:40px}
+.journal .theme-button {background:none;border:none;padding:0;font-size:0;cursor:pointer}
+.journal .theme-button span {font-size:22px}
+.journal .j-brand,.j-intro h1,.j-feature h2,.j-quote blockquote {font-family:Georgia,"Times New Roman",serif;font-weight:400}
+.journal .j-brand {display:block;text-align:center;font-size:18cqw;line-height:1.15;letter-spacing:-.047em;padding:3cqw 0 0.7cqw;text-decoration:none}
+.j-sub {text-align:center;font-size:clamp(12px,3cqw,31px);letter-spacing:.29em;margin:0 0 6cqw}
+.journal nav {justify-content:center;gap:clamp(10px,2.4cqw,26px);font-size:clamp(12px,2.5cqw,15px);padding:clamp(16px,3cqw,32px) 0;border-block:1px solid var(--sand);flex-wrap:wrap}
+.journal section {padding:clamp(24px,3.5cqw,38px) 0;border-bottom:1px solid var(--sand)}
+.journal .j-intro {padding:clamp(32px,5cqw,56px) 0}
+.j-intro h1,.j-feature h2 {font-size:8.4cqw;line-height:1.18;letter-spacing:-.01em;margin:1.5cqw 0 3cqw}
+.j-intro em {color:var(--stone)}
+.journal section > a:last-child:not(.j-quote),.j-feature span {display:inline-block;margin-top:10px;font-weight:500}
+.journal img {display:block;width:100%;object-fit:cover;background:var(--card);margin-bottom:12px}
+.journal .j-feature > a:last-child {display:block;margin-top:18px;font-weight:400}
+.j-feature img {aspect-ratio:16/9;margin-bottom:24px}
+.j-feature h2 {font-size:clamp(34px,7.7cqw,80px);margin-top:2cqw}
+.j-row {justify-content:space-between;margin-bottom:18px}
+.journal h2:not(.j-feature h2),.journal footer > a {font-size:24px;font-weight:550}
+.j-row a,.j-grid p,.j-index p,.j-now a,.journal footer,.j-strip {font-size:14px;color:var(--stone)}
+.j-grid,.j-strip {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+.j-grid img {aspect-ratio:4/3}
+.journal h3 {font-size:19px;font-weight:500;line-height:1.35;margin:3px 0}
+.j-quote {display:block;background:var(--card);text-align:center;padding:24px 8%}
+.j-quote span {display:block;color:var(--stone);font:70px/1 Georgia,serif;height:46px;margin-top:8px}
+.j-quote blockquote {font-size:clamp(25px,5.3cqw,52px);font-style:italic;line-height:1.4;margin:3cqw auto 4cqw;text-wrap:balance}
+.journal .j-index {padding-bottom:0}
+.journal .j-index a,.journal .j-index a:last-child {display:flex;padding:clamp(20px,3.4cqw,36px) 0;gap:18px;margin:0;font-weight:400}
+.j-index a+a {border-top:1px solid var(--sand)}
+.j-index span {margin-left:auto;color:var(--stone)}
+.j-strip {grid-template-columns:repeat(auto-fit,minmax(29%,1fr));gap:1.5%;margin:18px 0;color:var(--ink)}
+.j-strip img {aspect-ratio:2/3;object-fit:contain}
+.j-photos {gap:5px}
+.j-photos img {aspect-ratio:3/4;object-fit:cover;margin:0;max-height:500px}
+.j-now div {gap:10px;margin:15px 0;font-size:15px}
+.j-now h3 {font-size:17px}
+.j-now p {margin-left:auto;text-align:right}
+.journal footer {text-align:center;padding:42px 0 32px}
+.journal footer > a {color:var(--ink)}
+.journal footer div {justify-content:center;margin:6px 0}
+.journal footer p {margin-top:6px}
+@media(max-width:600px){
+  .journal {font-size:15px}
+  .journal small {font-size:10px}
+  .j-grid {gap:16px 10px}
+  .journal h3 {font-size:16px}
+  .j-grid p,.j-strip {font-size:12px}
+  .j-now div {display:grid;grid-template-columns:18px 1fr;gap:0 8px}
+  .j-now p {grid-column:2;text-align:left;margin:0;font-size:14px}
+  .j-intro h1 {margin:12px 0 18px}
+}
+.journal a svg {display:inline-block;vertical-align:middle}
